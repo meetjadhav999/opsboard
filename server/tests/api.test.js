@@ -31,3 +31,23 @@ test('cannot jump from open to resolved', async () => {
 test('bad ID gives 400', async () => {
   await request(app).get('/api/incidents/abc').set(auth).expect(400);
 });
+
+test('duplicate service name gives 409', async () => {
+  await User.updateOne({ email: user.email }, { role: 'admin' }); // the token still works, since the role is read from the database
+  await Service.init(); // make sure the unique index exists
+  await request(app).post('/api/services').set(auth).send({ name: 'Payments' }).expect(409);
+});
+
+test('invalid severity gives 400', async () => {
+  await request(app).post('/api/incidents').set(auth)
+    .send({ title: 'Disk full', service: service.id, severity: 'urgent' }).expect(400);
+});
+
+test('unknown service gives 400', async () => {
+  await request(app).post('/api/incidents').set(auth)
+    .send({ title: 'Disk full', service: '507f1f77bcf86cd799439011', severity: 'low' }).expect(400);
+});
+
+test('requests without a token give 401', async () => {
+  await request(app).get('/api/incidents').expect(401);
+});
