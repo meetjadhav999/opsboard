@@ -149,7 +149,7 @@ The automated tests run against an in-memory database, so they won't touch your 
 
 | Services | Public status page |
 |---|---|
-| ![Services](screenshots/services.png) | ![Status](screenshots/status.png) |
+| ![Services](screenshots/image3.png) | ![Status](screenshots/image2.png) |
 
 ## Working with Code0
 
